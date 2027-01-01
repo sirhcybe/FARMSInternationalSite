@@ -92,13 +92,12 @@
       <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
       <![endif]-->
 
-  <!-- 
   <div id="banner">
-    <span class="banner-content">FARMS Annual Gala is on 3/13! &nbsp;&nbsp;&nbsp;<a href="https://farms-2nd-annual-gala.raiselysite.com/" target="_blank"
-      class="giving-link">Sign up here!</a></span>
-    <button onclick="this.parentElement.style.display='none'">&times;</button>
+    <span class="banner-content">FARMS 3rd Annual Gala is on 3/12! &nbsp;&nbsp;&nbsp;<a
+      href="https://farms-3rd-annual-gala.raiselysite.com/" target="_blank" rel="noopener noreferrer"
+      class="giving-link" data-track="outbound" data-track-label="FARMS 3rd Annual Gala">Sign up here!</a></span>
+    <button type="button" id="banner-close" aria-label="Dismiss gala banner">&times;</button>
   </div>
-  -->
 
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
@@ -176,6 +175,31 @@
       </div>
     </div>
   </nav>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('banner');
+      var nav = document.getElementById('mainNav');
+      if (!banner || !nav) return;
+
+      function syncBannerOffset() {
+        var bottom = banner.style.display === 'none' ? 0 : Math.max(0, banner.getBoundingClientRect().bottom);
+        nav.style.top = bottom + 'px';
+      }
+
+      var closeBtn = document.getElementById('banner-close');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          banner.style.display = 'none';
+          syncBannerOffset();
+        });
+      }
+
+      syncBannerOffset();
+      window.addEventListener('scroll', syncBannerOffset, { passive: true });
+      window.addEventListener('resize', syncBannerOffset);
+    })();
+  </script>
 
   <!-- Header -->
   <header class="masthead">
@@ -710,7 +734,7 @@
       <div class="row">
         <div class="col-md-4 footer-left">
           <p>
-            &copy; 2025 FARMS International. All Rights Reserved.
+            &copy; <span class="copyright-year">2027</span> FARMS International. All Rights Reserved.
           </p>
           <p>
             PO Box 270<br />
