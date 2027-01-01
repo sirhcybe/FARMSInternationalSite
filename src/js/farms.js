@@ -101,3 +101,4 @@ $('#mail-submit').click(function (event) { validateMailingSubscription(event) })
 // $('.country-title').textfill(100);
 // window.onresize = function () { $('.country-title').textfill(100); };
 $('#farmsAge').text((new Date().getFullYear()) - 1961);
+$('.copyright-year').text(new Date().getFullYear());
